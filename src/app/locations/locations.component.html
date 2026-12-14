@@ -1,0 +1,25 @@
+<h2>Lista lokalizacji</h2>
+
+<table>
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Miasto</th>
+    <th>Kraj</th>
+    <th>Pomiary</th>
+  </tr>
+  </thead>
+
+  <tbody>
+  @for (location of locations; track location.id) {
+    <tr>
+      <td>{{ location.id }}</td>
+      <td>{{ location.city }}</td>
+      <td>{{ location.country }}</td>
+      <td>
+        <a [routerLink]="['/details', location.id]">Zobacz pomiary</a>
+      </td>
+    </tr>
+  }
+  </tbody>
+</table>

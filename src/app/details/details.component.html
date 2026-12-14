@@ -1,0 +1,47 @@
+@if (location(); as loc) {
+
+  <h2>Pomiary meteorologiczne</h2>
+
+  <h3>{{ loc.city }} - {{ loc.country }}</h3>
+
+  <p>Identyfikator lokalizacji: {{ id() }}</p>
+
+  <table>
+    <thead>
+    <tr>
+      <th>Data</th>
+      <th>Temperatura</th>
+      <th>Wilgotność</th>
+      <th>Ciśnienie</th>
+      <th>Wiatr</th>
+      <th>Opis</th>
+    </tr>
+    </thead>
+
+    <tbody>
+      @for (measurement of measurements(); track measurement.id) {
+        <tr>
+          <td>{{ measurement.date }}</td>
+          <td>{{ measurement.celsius }} °C</td>
+          <td>{{ measurement.humidity }} %</td>
+          <td>{{ measurement.pressure }} hPa</td>
+          <td>{{ measurement.wind }} km/h</td>
+          <td>{{ measurement.description }}</td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="6">Brak pomiarów.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+} @else {
+
+  <h2>Nie znaleziono lokalizacji</h2>
+
+  <p>Brak lokalizacji o identyfikatorze {{ id() }}.</p>
+
+}
+
+<a routerLink="/">Powrót do listy lokalizacji</a>

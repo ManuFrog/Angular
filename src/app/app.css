@@ -1,0 +1,20 @@
+header {
+  background-color: cornflowerblue;
+  color: white;
+  padding: 20px;
+}
+
+header h1 {
+  color: white;
+  margin: 0 0 15px 0;
+}
+
+nav a {
+  color: white;
+}
+
+main {
+  padding: 20px;
+  color: black;
+  background-color: white;
+}

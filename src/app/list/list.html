@@ -1,0 +1,25 @@
+<h2>List</h2>
+<form (ngSubmit)="addItem()">
+  <input
+    type="text"
+    name="newItem"
+    [(ngModel)]="newItem"
+    placeholder="Wprowadź tekst"
+  >
+
+  <button type="submit">Dodaj</button>
+</form>
+
+@if (items.length === 0) {
+  <p>Lista jest pusta.</p>
+} @else {
+  <ul>
+    @for (item of items; track $index) {
+      <li>
+        {{ item }}
+
+        <a href="#" (click)="$event.preventDefault(); removeItem($index)">Usuń</a>
+      </li>
+    }
+  </ul>
+}

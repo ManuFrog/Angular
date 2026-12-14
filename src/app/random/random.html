@@ -1,0 +1,22 @@
+<h2>Random</h2>
+<p>Zakres losowania: 1 - {{ max() }}</p>
+
+<button (click)="generateRandom()">
+  Losuj liczbę
+</button>
+
+@if (randomNumber() !== null) {
+  <p>Wylosowana liczba: {{ randomNumber() }}</p>
+
+  @if (isLowerHalf()) {
+    <p class="green">
+      Liczba jest mniejsza lub równa połowie max.
+    </p>
+  } @else {
+    <p class="red">
+      Liczba jest większa od połowy max.
+    </p>
+  }
+} @else {
+  <p>Nie wylosowano liczby.</p>
+}
