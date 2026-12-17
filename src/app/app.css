@@ -1,20 +1,19 @@
-header {
-  background-color: cornflowerblue;
+.toolbar {
+  background: #005cbb;
   color: white;
-  padding: 20px;
+  gap: 12px;
 }
 
-header h1 {
+.toolbar a {
   color: white;
-  margin: 0 0 15px 0;
 }
 
-nav a {
-  color: white;
+.spacer {
+  flex: 1;
 }
 
 main {
-  padding: 20px;
-  color: black;
-  background-color: white;
+  padding: 24px;
+  max-width: 1200px;
+  margin: auto;
 }

@@ -1,10 +1,9 @@
-<header>
-  <h1>{{ title }}</h1>
-
-  <nav>
-    <a routerLink="/">Lista lokalizacji</a>
-  </nav>
-</header>
+<mat-toolbar class="toolbar">
+  <mat-icon>Cloud</mat-icon>
+  <span>{{ title }}</span>
+  <span class="spacer"></span>
+  <a mat-button routerLink="/">Lista lokalizacji</a>
+</mat-toolbar>
 
 <main>
   <router-outlet></router-outlet>

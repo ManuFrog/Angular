@@ -1,25 +1,112 @@
-<h2>Lista lokalizacji</h2>
+<div class="page-heading">
+  <h2>Lista lokalizacji</h2>
 
-<table>
-  <thead>
-  <tr>
-    <th>ID</th>
-    <th>Miasto</th>
-    <th>Kraj</th>
-    <th>Pomiary</th>
-  </tr>
-  </thead>
+  <mat-button-toggle-group
+    [value]="variant()"
+    (change)="variant.set($event.value)"
+    aria-label="Wariant wyglądu">
 
-  <tbody>
-  @for (location of locations; track location.id) {
-    <tr>
-      <td>{{ location.id }}</td>
-      <td>{{ location.city }}</td>
-      <td>{{ location.country }}</td>
-      <td>
-        <a [routerLink]="['/details', location.id]">Zobacz pomiary</a>
-      </td>
-    </tr>
-  }
-  </tbody>
-</table>
+    <mat-button-toggle [value]="1">
+      <mat-icon>table_rows</mat-icon>
+      Wersja 1
+    </mat-button-toggle>
+
+    <mat-button-toggle [value]="2">
+      <mat-icon>grid_view</mat-icon>
+      Wersja 2
+    </mat-button-toggle>
+
+  </mat-button-toggle-group>
+</div>
+
+@if (variant() === 1) {
+
+  <div class="table-container">
+    <table mat-table [dataSource]="locations">
+
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef>ID</th>
+        <td mat-cell *matCellDef="let location">
+          {{ location.id }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="city">
+        <th mat-header-cell *matHeaderCellDef>Miasto</th>
+        <td mat-cell *matCellDef="let location">
+          {{ location.city }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="country">
+        <th mat-header-cell *matHeaderCellDef>Kraj</th>
+        <td mat-cell *matCellDef="let location">
+          {{ location.country }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Pomiary</th>
+        <td mat-cell *matCellDef="let location">
+
+          <a mat-stroked-button
+             [routerLink]="['/details', location.id]">
+            Zobacz pomiary
+          </a>
+
+        </td>
+      </ng-container>
+
+      <tr mat-header-row
+          *matHeaderRowDef="displayedColumns"></tr>
+
+      <tr mat-row
+          *matRowDef="let row; columns: displayedColumns"></tr>
+
+    </table>
+  </div>
+
+} @else {
+
+  <div class="cards-grid">
+
+    @for (location of locations; track location.id) {
+
+      <mat-card appearance="outlined" class="location-card">
+
+        <mat-card-header>
+          <mat-icon mat-card-avatar>location_on</mat-icon>
+
+          <mat-card-title>
+            {{ location.city }}
+          </mat-card-title>
+
+          <mat-card-subtitle>
+            {{ location.country }}
+          </mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content>
+          <p>ID lokalizacji: {{ location.id }}</p>
+        </mat-card-content>
+
+        <mat-card-actions align="end">
+
+          <a mat-flat-button
+             class="violet-button"
+             [routerLink]="['/details', location.id]">
+
+            <mat-icon>cloud</mat-icon>
+            Pomiary
+
+          </a>
+
+        </mat-card-actions>
+
+      </mat-card>
+
+    }
+
+  </div>
+
+}
